@@ -1,0 +1,13 @@
+// Ohatra fotsiny: Ahoana no mamadika HASH ho isa
+function calculateResult(seed) {
+    // 1. Raisina ny ampahany amin'ilay HASH (ohatra ny 8 tarehimarika voalohany)
+    let slice = seed.slice(0, 8);
+    
+    // 2. Ovaina ho isa integer (Hexadecimal -> Decimal)
+    let value = parseInt(slice, 16);
+    
+    // 3. Kajy tsotra hamoahana "multiplier" (Ity dia ohatra fa tsy ny an'ny JetX 100%)
+    let result = Math.floor(100 / (1 - (value / Math.pow(2, 32)))) / 100;
+    
+    return result;
+}
